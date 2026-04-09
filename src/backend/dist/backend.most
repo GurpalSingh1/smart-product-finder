@@ -1,0 +1,58 @@
+// Version: 1.0.0
+type Category__936342486 = Text;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ProductId__160010635 = Nat;
+type Product__750902660 =
+  {
+    category : Category__936342486;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    features : [Text];
+    id : ProductId__160010635;
+    image : Text;
+    name : Text;
+    price : Nat;
+    rating : Float
+  };
+type Timestamp__301639476 = Int;
+type UserProfile__277265826 =
+  {
+    displayName : Text;
+    isAdmin : Bool;
+    principal : Principal;
+    registeredAt : Int
+  };
+type WishlistEntry__963518328 =
+  {
+    addedAt : Int;
+    productId : ProductId__160010635;
+    userPrincipal : Principal
+  };
+actor {
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__936342486]];
+      var elementIndex : Nat__490723111
+    };
+  stable productIdCounter : {var value : Nat};
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__750902660]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserProfile__277265826]];
+      var elementIndex : Nat__490723111
+    };
+  stable wishlist :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WishlistEntry__963518328]];
+      var elementIndex : Nat__490723111
+    }
+};

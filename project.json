@@ -1,0 +1,23 @@
+{
+  "overview": "An AI-assisted smart shopping platform where users can browse, search, and filter products by category, add items to their wishlist, and use a rule-based AI chatbot to get personalized product recommendations based on budget, category, or features. Includes a full admin dashboard for product and user management.",
+  "features": [
+    "Product browsing with search, filtering, and sorting",
+    "Rule-based AI chatbot for product suggestions by budget and category",
+    "User wishlist with persistent storage",
+    "Internet Identity authentication",
+    "Admin dashboard for product and user management",
+    "Category management",
+    "Responsive ecommerce UI with navbar, hero section, and product cards",
+    "Floating chatbot with suggested questions and product recommendations"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "ecommerce",
+    "shopping",
+    "ai-chatbot",
+    "wishlist",
+    "admin-dashboard",
+    "product-finder"
+  ],
+  "last_updated": "2026-04-09T16:59:26.683Z"
+}

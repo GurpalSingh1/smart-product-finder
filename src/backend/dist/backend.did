@@ -1,0 +1,69 @@
+type WishlistEntry = 
+ record {
+   addedAt: int;
+   productId: ProductId;
+   userPrincipal: principal;
+ };
+type UserResult = 
+ variant {
+   err: text;
+   ok: UserProfile;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   isAdmin: bool;
+   "principal": principal;
+   registeredAt: int;
+ };
+type Timestamp = int;
+type ProductResult = 
+ variant {
+   err: text;
+   ok: Product;
+ };
+type ProductInput = 
+ record {
+   category: Category;
+   description: text;
+   features: vec text;
+   image: text;
+   name: text;
+   price: nat;
+   rating: float64;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   category: Category;
+   createdAt: Timestamp;
+   description: text;
+   features: vec text;
+   id: ProductId;
+   image: text;
+   name: text;
+   price: nat;
+   rating: float64;
+ };
+type Category = text;
+service : {
+  addCategory: (name: Category) -> ();
+  addProduct: (input: ProductInput) -> (ProductResult);
+  addToWishlist: (productId: ProductId) -> ();
+  amIAdmin: () -> (bool) query;
+  deleteProduct: (id: ProductId) -> (bool);
+  getMyProfile: () -> (opt UserProfile) query;
+  getMyWishlist: () -> (vec WishlistEntry) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getUserProfile: ("principal": principal) -> (opt UserProfile) query;
+  isInWishlist: (productId: ProductId) -> (bool) query;
+  listAllUsers: () -> (vec UserProfile);
+  listCategories: () -> (vec Category) query;
+  listProducts: () -> (vec Product) query;
+  registerUser: (displayName: text) -> (UserResult);
+  removeCategory: (name: Category) -> ();
+  removeFromWishlist: (productId: ProductId) -> ();
+  searchProducts: (keyword: text) -> (vec Product) query;
+  updateProduct: (id: ProductId, input: ProductInput) -> (ProductResult);
+}
